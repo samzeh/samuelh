@@ -17,7 +17,7 @@ export default function SubstackCircleLink({ href }: Props) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center justify-center flex-shrink-0 self-start mt-[calc(219px/2-1rem)] -ml-2"
+      className="flex items-center justify-center flex-shrink-0 self-start mt-[calc(219px/2-1rem)]"
       onMouseEnter={() => setCursorLabel(CURSOR_LABEL)}
       onMouseLeave={() => setCursorLabel(null)}
     >

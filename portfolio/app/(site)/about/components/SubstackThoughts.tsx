@@ -23,7 +23,7 @@ export default async function SubstackThoughts() {
   }
 
   return (
-    <div className="flex gap-5 overflow-x-auto no-scrollbar pr-6">
+    <div className="flex gap-5 overflow-x-auto overflow-y-hidden no-scrollbar pr-6">
       {posts.map((post) => {
         const blurb = post.subtitle?.trim() || post.subtitle?.trim() || "";
 

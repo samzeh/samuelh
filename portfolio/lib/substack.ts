@@ -27,6 +27,17 @@ function normalizePost(raw: Record<string, unknown>): SubstackPost | null {
   };
 }
 
+// The archive endpoint used to return a bare array of posts. It now returns
+// `{ posts: [...], nextCursor }`. Accept both so a future revert keeps working.
+export function extractPosts(data: unknown): unknown[] {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    const posts = (data as { posts?: unknown }).posts;
+    if (Array.isArray(posts)) return posts;
+  }
+  return [];
+}
+
 export async function fetchSubstackArchive(
   limit = 5
 ): Promise<SubstackPost[]> {
@@ -40,9 +51,9 @@ export async function fetchSubstackArchive(
   if (!res.ok) return [];
 
   const data: unknown = await res.json();
-  if (!Array.isArray(data)) return [];
+  const items = extractPosts(data);
 
-  return data
+  return items
     .map((item) =>
       item && typeof item === "object"
         ? normalizePost(item as Record<string, unknown>)
